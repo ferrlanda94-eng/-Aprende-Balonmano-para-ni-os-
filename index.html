@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Aprende Balonmano!</title>
+    
+    <!-- Tipografías Infantiles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Fredoka:wght@400;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES Y CONFIGURACIÓN
+           ========================================= */
+        :root {
+            --c-orange: #FF6B35;
+            --c-yellow: #FFD60A;
+            --c-blue: #1B74E4;
+            --c-green: #2ECC71;
+            --c-red: #E74C3C;
+            --bg-cream: #FFF9F0;
+            --text-dark: #2C3E50;
+            
+            --font-title: 'Baloo 2', cursive;
+            --font-sub: 'Fredoka', cursive;
+            --font-body: 'Nunito', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-title);
+        }
+
+        h2 {
+            color: var(--c-blue);
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        section {
+            padding: 4rem 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            z-index: 2;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           ELEMENTOS FLOTANTES (FONDO)
+           ========================================= */
+        .floating-decor {
+            position: absolute;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        
+        .float-slow { animation: float 8s ease-in-out infinite; }
+        .float-med { animation: float 5s ease-in-out infinite reverse; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* =========================================
+           TARJETAS 3D (EFECTO SOLICITADO EXACTO)
+           ========================================= */
+        .perspective-wrap {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px; 
+            margin: 2rem 0;
+        }
+
+        .card-3d {
+            width: 100%;
+            max-width: 280px;
+            height: 220px;
+            background: linear-gradient(135deg, #ffffff 0%, #fff4e6 100%);
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.8);
+            
+            /* Estado Inicial */
+            transform: rotateX(20deg) translateY(0) translateZ(0); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card-3d::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.6), transparent);
+            transform: rotate(45deg) translateY(-100%);
+            transition: transform 0.6s ease;
+            pointer-events: none;
+        }
+
+        /* HOVER EXACTO SOLICITADO EN EL PROMPT */
+        .card-3d:hover {
+            transform: translateY(-12px) rotateX(6deg) scale(1.03);
+            box-shadow: 0 25px 45px rgba(0,0,0,.18);
+        }
+
+        .card-3d:hover::after {
+            transform: rotate(45deg) translateY(100%);
+        }
+
+        /* Animación interna del icono al hover */
+        .card-3d:hover .card-icon {
+            animation: bounce-icon 0.5s ease;
+        }
+
+        @keyframes bounce-icon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: transform 0.3s;
+        }
+
+        /* =========================================
+           BOTONES DIVERTIDOS
+           ========================================= */
+        .btn-fun {
+            background: var(--c-orange);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #d35400;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .btn-fun:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-fun:active {
+            transform: scale(0.95) translateY(2px);
+            box-shadow: 0 2px 0 #d35400;
+        }
+
+        /* =========================================
+           SECCIÓN PASOS INTERACTIVOS
+           ========================================= */
+        .steps-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .step-interactive {
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 6px solid var(--c-yellow);
+            transition: all 0.3s;
+            cursor: pointer;
+            flex: 1 1 150px;
+            position: relative;
+        }
+
+        .step-interactive:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--c-orange);
+            background: #fff9f0;
+        }
+
+        .step-interactive:hover .step-icon {
+            transform: scale(1.4) rotate(10deg);
+        }
+
+        .step-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Flecha conectora visual */
+        .step-interactive:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ccc;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           ANIMACIONES ESPECÍFICAS
+           ========================================= */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .anim-shake { animation: shake 0.4s ease-in-out; }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            70% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        /* =========================================
+           SECCIONES
+           ========================================= */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #ffffff 0%, var(--bg-cream) 80%);
+            padding: 2rem 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            color: var(--c-orange);
+            text-shadow: 4px 4px 0 var(--c-yellow);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            z-index: 2;
+        }
+
+        .mascot-wrap {
+            width: 180px;
+            height: 180px;
+            margin: 2rem 0;
+            position: relative;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .mascot-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.2));
+            transition: transform 0.3s;
+        }
+        .mascot-wrap:hover .mascot-svg { transform: scale(1.1) rotate(5deg); }
+
+        /* GOL */
+        .goal-interactive-section {
+            background: var(--c-green);
+            color: white;
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(46, 204, 113, 0.4);
+        }
+        .goal-interactive-section h2 { color: white; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); }
+
+        .goal-scene {
+            position: relative;
+            height: 220px;
+            margin: 2rem auto;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .net-svg {
+            width: 100%;
+            height: 100%;
+            stroke: white;
+            stroke-width: 6;
+            fill: none;
+            filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+            transition: transform 0.1s;
+            z-index: 5;
+        }
+
+        .ball-goal {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, var(--c-orange), #d35400);
+            border-radius: 50%;
+            position: absolute;
+            right: -60px;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: inset -5px -5px 10px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .goal-scene.shoot .ball-goal {
+            animation: shoot-ball 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+
+        @keyframes shoot-ball {
+            0% { right: -60px; transform: translateY(-50%) scale(0.5); }
+            100% { right: 50%; transform: translateY(-50%) scale(0.8); opacity: 0; }
+        }
+
+        .goal-scene.shake-net .net-svg { animation: shake 0.5s ease-in-out; }
+
+        .goal-text {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-family: var(--font-title);
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+            color: #FFD60A;
+            text-shadow: 4px 4px 0 #d35400;
+            z-index: 20;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .goal-text.show { animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        /* PORTERO */
+        .gk-interactive {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .gk-stage {
+            height: 200px;
+            background: #f0f8ff;
+            border-radius: 20px;
+            margin: 2rem 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid #e0e0e0;
+        }
+
+        .gk-char {
+            font-size: 100px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* Animación de buzo del portero */
+        .gk-char.dive {
+            animation: gk-dive-anim 0.8s forwards;
+        }
+
+        @keyframes gk-dive-anim {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            40% { transform: translate(-120px, -40px) rotate(-45deg) scale(1.2); }
+            100% { transform: translate(-120px, -40px) rotate(-45deg) scale(1.2); }
+        }
+
+        .ball-save {
+            width: 40px;
+            height: 40px;
+            background: var(--c-orange);
+            border-radius: 50%;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.8s ease-in-out;
+            z-index: 5;
+        }
+
+        .ball-save.caught {
+            right: 50%;
+            top: 40%;
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        /* QUIZ */
+        .quiz-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+            border-top: 8px solid var(--c-blue);
+            position: relative;
+        }
+
+        .quiz-header { margin-bottom: 2rem; }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #eee;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--c-blue);
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            min-height: 60px;
+        }
+
+        .options-grid { display: grid; gap: 1rem; }
+
+        .option-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid #eee;
+            border-radius: 15px;
+            background: white;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--c-blue);
+            background: #f0f8ff;
+            transform: translateX(5px);
+        }
+
+        .option-btn.correct {
+            background: var(--c-green);
+            color: white;
+            border-color: var(--c-green);
+            animation: pulse-green 0.6s;
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(46, 204, 113, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); }
+        }
+
+        .option-btn.incorrect {
+            background: var(--c-red);
+            color: white;
+            border-color: var(--c-red);
+            animation: shake 0.4s;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            min-height: 1.5rem;
+            text-align: center;
+        }
+
+        .quiz-score-card { text-align: center; display: none; }
+        .big-score {
+            font-size: 4rem;
+            color: var(--c-orange);
+            font-family: var(--font-title);
+        }
+
+        /* Estrellas visuales del puntaje */
+        .stars-display {
+            font-size: 2rem;
+            margin-top: 1rem;
+            height: 40px;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 4rem;
+        }
+        footer strong { color: var(--c-yellow); }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .card-3d { transform: rotateX(10deg) translateY(0); }
+            .card-3d:hover { transform: translateY(-12px) rotateX(0deg) scale(1.03); }
+            .perspective-wrap { min-height: 250px; }
+            .step-interactive:not(:last-child)::after { display: none; } /* Ocultar flechas en móvil */
+            .hero h1 { font-size: 2.5rem; }
+            .goal-text { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Decoración flotante (Fondo) -->
+    <div class="floating-decor float-slow" style="top: 10%; left: 5%; font-size: 3rem; z-index:0;">⚽</div>
+    <div class="floating-decor float-med" style="top: 40%; right: 5%; font-size: 2rem; z-index:0;">🌟</div>
+    <div class="floating-decor float-slow" style="top: 70%; left: 10%; font-size: 2.5rem; z-index:0;">🏃</div>
+    <div class="floating-decor float-med" style="top: 15%; right: 15%; font-size: 2rem; z-index:0;">🧤</div>
+
+    <!-- 1. HERO -->
+    <header class="hero">
+        <div class="mascot-wrap" id="mascot">
+            <svg class="mascot-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#FF6B35" stroke="#d35400" stroke-width="3"/>
+                <path d="M50 2 Q50 50 50 98" stroke="#d35400" stroke-width="2" fill="none"/>
+                <path d="M2 50 Q50 50 98 50" stroke="#d35400" stroke-width="2" fill="none"/>
+                <g>
+                    <circle cx="35" cy="40" r="5" fill="white"/>
+                    <circle cx="65" cy="40" r="5" fill="white"/>
+                    <circle cx="35" cy="40" r="2" fill="black"/>
+                    <circle cx="65" cy="40" r="2" fill="black"/>
+                </g>
+                <path d="M35 60 Q50 70 65 60" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <circle cx="25" cy="55" r="4" fill="#ffcccc" opacity="0.6"/>
+                <circle cx="75" cy="55" r="4" fill="#ffcccc" opacity="0.6"/>
+            </svg>
+        </div>
+        <h1>¡APRENDE BALONMANO!</h1>
+        <p style="font-size: 1.3rem; color: #555; max-width: 600px; z-index:2;">El deporte más rápido y divertido con las manos. 🤲</p>
+        <button class="btn-fun" style="margin-top: 2rem; z-index:2;" onclick="document.getElementById('intro').scrollIntoView();">¡Empezar!</button>
+    </header>
+
+    <!-- 2. INTRODUCCIÓN -->
+    <section id="intro">
+        <div class="intro-card" style="background: white; padding: 3rem; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 10px solid var(--c-blue); max-width: 800px; margin: 0 auto; font-size: 1.2rem; transition: transform 0.3s;">
+            <h2>¿Qué es el Balonmano? 🤔</h2>
+            <p>Es un juego súper rápido donde dos equipos corren y se pasan un balón con las manos. ¡El objetivo es meterlo en la portería del otro equipo!</p>
+            <br>
+            <p>Es como fútbol y básquetbol mezclados, pero mucho más intenso. 🏃‍♂️💨</p>
+        </div>
+    </section>
+
+    <!-- 3. DATOS CLAVE (INTERACTIVOS) -->
+    <section>
+        <h2>Datos Clave ✨</h2>
+        <p style="text-align:center; margin-bottom:2rem; color:#666;">¡Pasa el mouse para descubrir!</p>
+        <div class="facts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 3rem; justify-items: center;">
+            <div class="perspective-wrap">
+                <div class="card-3d" onclick="showFact('¡Un equipo tiene 7 jugadores!')">
+                    <span class="card-icon">7</span>
+                    <h3>Jugadores</h3>
+                    <p>Somos 7 en el campo: 6 de campo y 1 portero.</p>
+                </div>
+            </div>
+            <div class="perspective-wrap">
+                <div class="card-3d" style="background: linear-gradient(135deg, #e3f2fd 0%, #ffffff 100%);" onclick="showFact('¡Solo puedes dar 3 pasos!')">
+                    <span class="card-icon">3</span>
+                    <h3>Pasos</h3>
+                    <p>Con el balón en mano, ¡solo puedes dar 3 pasos!</p>
+                </div>
+            </div>
+            <div class="perspective-wrap">
+                <div class="card-3d" style="background: linear-gradient(135deg, #fff3e0 0%, #ffffff 100%);" onclick="showFact('¡Sin pases no se gana!')">
+                    <span class="card-icon">🤝</span>
+                    <h3>Equipo</h3>
+                    <p>Si no pasas el balón, es muy difícil ganar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PASOS INTERACTIVOS (NUEVO FLUJO) -->
+    <section>
+        <h2>¿Cómo hacer un gol? 🤔</h2>
+        <div class="steps-container">
+            <div class="step-interactive" onmouseenter="playSound('click')">
+                <span class="step-icon">👐</span>
+                <h3>1. Recibir</h3>
+                <p>Agarra el balón.</p>
+            </div>
+            <div class="step-interactive" onmouseenter="playSound('click')">
+                <span class="step-icon">🏃</span>
+                <h3>2. Correr</h3>
+                <p>Dá tus 3 pasos.</p>
+            </div>
+            <div class="step-interactive" onmouseenter="playSound('click')">
+                <span class="step-icon">🤲</span>
+                <h3>3. Pasar</h3>
+                <p>Búsca a un amigo.</p>
+            </div>
+            <div class="step-interactive" onmouseenter="playSound('click')">
+                <span class="step-icon">🎯</span>
+                <h3>4. Lanzar</h3>
+                <p>Apunta fuerte.</p>
+            </div>
+            <div class="step-interactive" style="background: var(--c-green); color: white; border-color: white;" onmouseenter="playSound('correct')">
+                <span class="step-icon">⚽</span>
+                <h3>5. ¡GOL!</h3>
+                <p>¡Un punto más!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. SECCIÓN GOL INTERACTIVA -->
+    <section class="goal-interactive-section">
+        <h2>¡EL OBJETIVO: MARCAR GOL! 🥅</h2>
+        <div class="goal-scene" id="goal-scene">
+            <svg class="net-svg" viewBox="0 0 200 120">
+                <path d="M10,10 L10,110 L190,110 L190,10" stroke-linejoin="round"/>
+                <line x1="10" y1="10" x2="190" y2="110" stroke-opacity="0.5"/>
+                <line x1="190" y1="10" x2="10" y2="110" stroke-opacity="0.5"/>
+            </svg>
+            <div class="ball-goal"></div>
+            <div class="goal-text" id="goal-text">¡GOOOOL!</div>
+        </div>
+        <button class="btn-fun" id="btn-goal" style="background: white; color: var(--c-green); box-shadow: 0 6px 0 rgba(0,0,0,0.2);">¡MARCAR GOL!</button>
+    </section>
+
+    <!-- 6. PORTERO -->
+    <section class="gk-interactive">
+        <h2>El Portero: El Muro 🧤</h2>
+        <p>Es el único que puede usar los pies dentro de su área.</p>
+        
+        <div class="gk-stage">
+            <div class="gk-char" id="gk-char">🧤</div>
+            <div class="ball-save" id="ball-save"></div>
+        </div>
+
+        <button class="btn-fun" id="btn-save">¡ATAJAR!</button>
+        <p id="gk-msg" style="margin-top: 1rem; font-weight: bold; min-height: 24px; color: var(--c-blue);"></p>
+    </section>
+
+    <!-- 7. QUIZ INTERACTIVO -->
+    <section id="quiz-section">
+        <h2>Quiz de Balonmano 🧠</h2>
+        <div class="quiz-container">
+            <div id="quiz-game">
+                <div class="quiz-header">
+                    <div style="display:flex; justify-content:space-between; font-family:var(--font-sub); color:#666;">
+                        <span>Pregunta <span id="q-current">1</span>/5</span>
+                        <span>Estrellas: <span id="stars-display" class="stars-display"></span></span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="question-text" id="question-text">Cargando pregunta...</div>
+                
+                <div class="options-grid" id="options-container"></div>
+                <div class="quiz-feedback" id="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-score-card" id="quiz-result">
+                <h3>¡Quiz Completado!</h3>
+                <p style="font-size: 1.2rem; margin-top:1rem;" id="final-message">¡Eres una estrella del balonmano! ⭐</p>
+                <div class="big-score" id="final-score">0</div>
+                <button class="btn-fun" style="margin-top: 2rem;" onclick="startQuiz()">Jugar otra vez</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer>
+        <p>Creado por: <strong>Ariana Landa</strong></p>
+        <p>Institución: Universidad Tecnológica del Perú</p>
+        <p>Año de creación: 2026</p>
+        <p>“¡El deporte nos enseña a trabajar en equipo!” 🏆</p>
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        /* =========================================
+           1. SISTEMA DE AUDIO (Web Audio API)
+           ========================================= */
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+                gainNode.gain.setValueAtTime(0.05, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.1);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+            else if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, now);
+                osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } 
+            else if (type === 'incorrect') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, now);
+                osc.frequency.linearRampToValueAtTime(100, now + 0.2);
+                gainNode.gain.setValueAtTime(0.2, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } 
+            else if (type === 'goal') {
+                [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.value = freq;
+                    g.gain.setValueAtTime(0.2, now + i*0.1);
+                    g.gain.exponentialRampToValueAtTime(0.01, now + i*0.1 + 0.3);
+                    o.start(now + i*0.1);
+                    o.stop(now + i*0.1 + 0.3);
+                });
+            } 
+            else if (type === 'save') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(300, now);
+                osc.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+                gainNode.gain.setValueAtTime(0.3, now);
+                gainNode.gain.linearRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            }
+        }
+
+        // Sonido en botones
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => playSound('click'));
+        });
+
+        // Aprendizaje por descubrimiento (Toque en tarjetas)
+        function showFact(fact) {
+            // Simulación visual de descubrimiento (podría ser un toast, aquí usamos el título)
+            const h2 = document.querySelector('h2');
+            const originalText = h2.innerText;
+            h2.innerText = fact;
+            h2.style.color = "var(--c-orange)";
+            playSound('correct');
+            setTimeout(() => {
+                h2.innerText = originalText;
+                h2.style.color = "var(--c-blue)";
+            }, 2000);
+        }
+
+        /* =========================================
+           2. SCROLL REVEAL
+           ========================================= */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+        /* =========================================
+           3. LÓGICA GOL
+           ========================================= */
+        const btnGoal = document.getElementById('btn-goal');
+        const goalScene = document.getElementById('goal-scene');
+        const goalText = document.getElementById('goal-text');
+
+        btnGoal.addEventListener('click', () => {
+            playSound('goal');
+            goalScene.classList.remove('shoot', 'shake-net');
+            void goalScene.offsetWidth; 
+            goalScene.classList.add('shoot'); 
+            
+            setTimeout(() => {
+                goalScene.classList.add('shake-net');
+                goalText.classList.add('show');
+                fireMiniConfetti();
+            }, 500);
+
+            setTimeout(() => {
+                goalScene.classList.remove('shoot', 'shake-net');
+                goalText.classList.remove('show');
+            }, 2500);
+        });
+
+        /* =========================================
+           4. LÓGICA PORTERO (MEJORADA)
+           ========================================= */
+        const btnSave = document.getElementById('btn-save');
+        const gkChar = document.getElementById('gk-char');
+        const gkMsg = document.getElementById('gk-msg');
+        const ballSave = document.getElementById('ball-save');
+
+        btnSave.addEventListener('click', () => {
+            if(gkChar.classList.contains('dive')) return; // Evitar doble click
+            
+            playSound('save');
+            
+            // Animación Pelota entrando
+            ballSave.style.right = "40%";
+            ballSave.style.top = "60%"; // Un poco más abajo para simular tiro raso
+            
+            // Retraso para que el portero reaccione
+            setTimeout(() => {
+                gkChar.classList.add('dive'); // El portero se lanza
+            }, 300);
+
+            // Retraso para la "captura"
+            setTimeout(() => {
+                ballSave.classList.add('caught'); // Pelota desaparece/atrapada
+                gkMsg.innerText = "¡¡ATAJADA IMPRESIONANTE!!";
+                gkMsg.style.color = "var(--c-green)";
+                fireMiniConfetti();
+            }, 800);
+
+            // Resetear
+            setTimeout(() => {
+                gkChar.classList.remove('dive');
+                ballSave.classList.remove('caught');
+                ballSave.style.right = "20px";
+                ballSave.style.top = "50%";
+                gkMsg.innerText = "";
+                gkMsg.style.color = "var(--c-blue)";
+            }, 2500);
+        });
+
+        /* =========================================
+           5. QUIZ (MEJORADO CON ESTRELLAS)
+           ========================================= */
+        const quizQuestions = [
+            { q: "¿Cuántos jugadores por equipo hay en la cancha?", opts: ["5 jugadores", "6 jugadores", "7 jugadores"], a: 2 },
+            { q: "¿Con cuántos pasos puedes correr con el balón?", opts: ["1 paso", "3 pasos", "Ilimitados"], a: 1 },
+            { q: "¿Qué parte del cuerpo NO se usa para pasar el balón?", opts: ["Las manos", "Los pies", "La cabeza"], a: 1 },
+            { q: "¿Cómo se llama el lanzamiento cuando saltas?", opts: ["De apoyo", "En suspensión", "De cadera"], a: 1 },
+            { q: "¿Quién puede usar los pies dentro de su área?", opts: ["Nadie", "El portero", "El capitán"], a: 1 }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function startQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quiz-game').style.display = 'block';
+            document.getElementById('quiz-result').style.display = 'none';
+            updateStars(0);
+            updateQuizUI();
+        }
+
+        function updateStars(count) {
+            const display = document.getElementById('stars-display');
+            display.innerText = "⭐".repeat(count);
+        }
+
+        function updateQuizUI() {
+            if (currentQuestion >= quizQuestions.length) {
+                endQuiz();
+                return;
+            }
+            const qData = quizQuestions[currentQuestion];
+            document.getElementById('q-current').innerText = currentQuestion + 1;
+            document.getElementById('progress-fill').style.width = `${(currentQuestion / quizQuestions.length) * 100}%`;
+            document.getElementById('question-text').innerText = qData.q;
+            document.getElementById('quiz-feedback').innerText = "";
+            
+            const optsContainer = document.getElementById('options-container');
+            optsContainer.innerHTML = '';
+            qData.opts.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(index, btn);
+                optsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, btnElement) {
+            const correctIndex = quizQuestions[currentQuestion].a;
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                btnElement.classList.add('correct');
+                document.getElementById('quiz-feedback').innerText = "¡Correcto! ¡Muy bien! 🎉";
+                document.getElementById('quiz-feedback').style.color = "var(--c-green)";
+                playSound('correct');
+                score++;
+                updateStars(score);
+                fireMiniConfetti(); // Confeti pequeño en cada acierto
+            } else {
+                btnElement.classList.add('incorrect');
+                allBtns[correctIndex].classList.add('correct');
+                document.getElementById('quiz-feedback').innerText = "¡Ups! Esa no es.";
+                document.getElementById('quiz-feedback').style.color = "var(--c-red)";
+                playSound('incorrect');
+            }
+            setTimeout(() => { currentQuestion++; updateQuizUI(); }, 1500);
+        }
+
+        function endQuiz() {
+            document.getElementById('quiz-game').style.display = 'none';
+            document.getElementById('quiz-result').style.display = 'block';
+            document.getElementById('final-score').innerText = `${score} / ${quizQuestions.length}`;
+            
+            const msg = document.getElementById('final-message');
+            if(score === quizQuestions.length) {
+                msg.innerText = "¡Eres una estrella del balonmano! 🌟";
+                fireBigConfetti();
+            } else if (score >= 3) {
+                msg.innerText = "¡Muy bien! ¡Casi perfecto! 👍";
+            } else {
+                msg.innerText = "¡Sigue practicando! ¡Tú puedes! 💪";
+            }
+        }
+
+        /* =========================================
+           6. CONFETI
+           ========================================= */
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createParticle(isBig = false) {
+            const colors = ['#FF6B35', '#FFD60A', '#1B74E4', '#2ECC71'];
+            return {
+                x: window.innerWidth / 2, y: window.innerHeight / 2,
+                vx: (Math.random() - 0.5) * (isBig ? 20 : 10),
+                vy: (Math.random() - 1) * (isBig ? 20 : 15) - 5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                size: Math.random() * 10 + 5,
+                rotation: Math.random() * 360,
+                rotationSpeed: (Math.random() - 0.5) * 10, life: 1.0
+            };
+        }
+
+        function fireMiniConfetti() {
+            for(let i=0; i<30; i++) particles.push(createParticle(false));
+            if(!isAnimating) animateConfetti();
+        }
+        function fireBigConfetti() {
+            for(let i=0; i<100; i++) particles.push(createParticle(true));
+            if(!isAnimating) animateConfetti();
+        }
+
+        let isAnimating = false;
+        function animateConfetti() {
+            if (particles.length === 0) { isAnimating = false; ctx.clearRect(0, 0, canvas.width, canvas.height); return; }
+            isAnimating = true;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, index) => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.5; p.rotation += p.rotationSpeed; p.life -= 0.01;
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate((p.rotation * Math.PI) / 180);
+                ctx.fillStyle = p.color; ctx.globalAlpha = p.life;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); ctx.restore();
+                if (p.life <= 0 || p.y > canvas.height) particles.splice(index, 1);
+            });
+            requestAnimationFrame(animateConfetti);
+        }
+
+        startQuiz();
+    </script>
+</body>
+</html>
